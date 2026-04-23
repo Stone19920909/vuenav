@@ -1,6 +1,6 @@
 <template>
 <div>
-    <h3 class="homeTitle">myProject</h3>
+    <h3 class="homeTitle">{{ $t('common.myProject') }}</h3>
         <div  class="tool">
         <a :href="item.toolLink" v-for="(item,index) in toolArr.project" :key="index" target="_blank"  :title="item.toolName">
                 <div class="inlineBorder">
@@ -10,7 +10,7 @@
         </div>
         </a>
     </div>
-    <h3 class="homeTitle">小资H5</h3>
+    <h3 class="homeTitle">{{ $t('common.xiaoziH5') }}</h3>
         <div  class="tool">
         <a :href="item.toolLink" v-for="(item,index) in toolArr.xiaozi" :key="index" target="_blank"  :title="item.toolName">
                 <div class="inlineBorder">
@@ -19,7 +19,7 @@
         </div>
         </a>
     </div>
-    <h3 class="homeTitle">pilipaH5</h3>
+    <h3 class="homeTitle">{{ $t('common.pilipaH5') }}</h3>
         <div  class="tool">
         <a :href="item.toolLink" v-for="(item,index) in toolArr.pilipa" :key="index" target="_blank"  :title="item.toolName">
                 <div class="inlineBorder">
@@ -28,7 +28,7 @@
         </div>
         </a>
     </div>
-    <h3 class="homeTitle">微信扫码的h5</h3>
+    <h3 class="homeTitle">{{ $t('common.wechatQrH5') }}</h3>
         <div  class="tool">
         <a :href="item.toolLink" v-for="(item,index) in toolArr.wechartProject" :key="index" target="_blank"  :title="item.toolName">
                 <div class="inlineBorder">
@@ -46,7 +46,7 @@ export default {
   name: 'HelloWorld',
   data () {
     return {
-      toolArr:[],//资讯
+      toolArr:[],
     }
   },
     methods: {
@@ -59,12 +59,11 @@ export default {
      }
   },
   created() {
-      this. getToolJson()
+      this.getToolJson()
     }
     }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .tool{
     display: flex;
@@ -78,7 +77,7 @@ export default {
 .inlineBorder{
 width: 300px;
     height: 100px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 5px;
     position: relative;
     cursor: pointer;
@@ -87,13 +86,14 @@ width: 300px;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
     position: relative;
+    background: var(--card-bg);
 }
 a h4{
-    color: #000;
+    color: var(--link-color);
 }
 a p{
     font-size: 12px;
-    color: #999;
+    color: var(--text-secondary);
     position: absolute;
     width: 80%;
     left: 10%;
@@ -107,11 +107,11 @@ a p{
     width: 80px;
     height: 80px;
     border-radius: 80px;
-    border: 1px solid #689eff;
+    border: 1px solid var(--primary-color);
     z-index: 0;
 }
 .homeTitle{
-    color: #689eff;
+    color: var(--primary-color);
     text-align: left;
     padding-left: 16px;
 }
