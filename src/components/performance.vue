@@ -125,23 +125,6 @@
         </el-row>
       </div>
     </el-card>
-
-    <el-alert
-      v-if="error"
-      :title="error"
-      type="error"
-      :closable="false"
-      show-icon
-      class="error-alert">
-      <template slot="default">
-        <p>可能的原因：</p>
-        <ul>
-          <li>网络连接问题</li>
-          <li>需要科学上网访问Google API</li>
-          <li>URL格式不正确</li>
-        </ul>
-      </template>
-    </el-alert>
   </div>
 </template>
 
@@ -152,7 +135,6 @@ export default {
     return {
       url: '',
       loading: false,
-      error: '',
       warning: '',
       isMockData: false,
       scores: null,
@@ -172,7 +154,6 @@ export default {
       }
 
       this.loading = true
-      this.error = ''
       this.warning = ''
       this.isMockData = false
       this.scores = null
@@ -228,19 +209,23 @@ export default {
       } catch (err) {
         console.error('性能分析失败:', err)
         
-        let errorMessage = '无法连接到Google PageSpeed Insights API'
-        if (err.message) {
-          errorMessage += ': ' + err.message
-        }
-        if (err.code === 'ECONNABORTED') {
-          errorMessage = '请求超时，请检查网络连接'
-        }
-        if (err.response && err.response.status) {
-          errorMessage += ' (HTTP状态码: ' + err.response.status + ')'
+        let userMessage = ''
+        if (err.response && err.response.status === 429) {
+          userMessage = 'API请求过于频繁，已触发Google PageSpeed Insights的速率限制。请稍后再试。'
+        } else if (err.code === 'ECONNABORTED') {
+          userMessage = '请求超时，请检查网络连接或稍后再试。'
+        } else if (err.response && err.response.status === 403) {
+          userMessage = 'API访问被拒绝，可能需要API密钥或检查权限。'
+        } else if (err.response && err.response.status >= 500) {
+          userMessage = 'Google服务器内部错误，请稍后再试。'
         }
         
-        this.error = errorMessage
-        this.warning = '由于无法获取实时数据，下方显示的是示例分析数据，仅供参考。'
+        if (userMessage) {
+          this.warning = userMessage + ' 下方显示的是示例分析数据，仅供参考。'
+        } else {
+          this.warning = '暂时无法获取实时数据。下方显示的是示例分析数据，仅供参考。'
+        }
+        
         this.isMockData = true
         this.showMockData()
       } finally {
@@ -423,14 +408,5 @@ export default {
 .warning-alert {
   margin-top: 20px;
   margin-bottom: 20px;
-}
-
-.error-alert {
-  margin-top: 20px;
-}
-
-.error-alert ul {
-  margin-top: 10px;
-  padding-left: 20px;
 }
 </style>
