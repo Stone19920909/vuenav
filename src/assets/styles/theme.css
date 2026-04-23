@@ -1,0 +1,99 @@
+:root {
+  --bg-color: #fbfbfb;
+  --bg-image: url(https://www.sqyai.com/zb_users/theme/brieflee/style/images/bg.png);
+  --primary-color: #689eff;
+  --primary-dark: #4a7fe0;
+  --text-color: #2c3e50;
+  --text-secondary: #999;
+  --text-light: #666;
+  --border-color: #ddd;
+  --border-light: #ebeef5;
+  --card-bg: #ffffff;
+  --card-border: #eee;
+  --input-bg: #ffffff;
+  --input-border: #2774fd;
+  --tab-bg: #689eff;
+  --tab-text: #ffffff;
+  --tab-active-text: #689eff;
+  --selection-bg: #ff07f6;
+  --selection-color: #ffffff;
+  --scrollbar-track: #ffffff;
+  --scrollbar-thumb: #ffa711;
+  --link-color: #000000;
+  --footer-bg: #689eff;
+  --footer-text: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --bg-image: none;
+  --primary-color: #7c9aff;
+  --primary-dark: #5a7be0;
+  --text-color: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --text-light: #b0b0b0;
+  --border-color: #3a3a5a;
+  --border-light: #2a2a4a;
+  --card-bg: #16213e;
+  --card-border: #3a3a5a;
+  --input-bg: #1a1a2e;
+  --input-border: #7c9aff;
+  --tab-bg: #0f3460;
+  --tab-text: #e0e0e0;
+  --tab-active-text: #7c9aff;
+  --selection-bg: #7c9aff;
+  --selection-color: #ffffff;
+  --scrollbar-track: #1a1a2e;
+  --scrollbar-thumb: #7c9aff;
+  --link-color: #e0e0e0;
+  --footer-bg: #0f3460;
+  --footer-text: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+::-moz-selection {
+  background: var(--selection-bg);
+  color: var(--selection-color);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-color);
+}
+
+body {
+  margin: 0;
+  background-image: var(--bg-image);
+  background-color: var(--bg-color);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-track-piece {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-corner {
+  background: #82afff;
+}
+
+::-webkit-scrollbar-resizer {
+  background: #ff0bee;
+}

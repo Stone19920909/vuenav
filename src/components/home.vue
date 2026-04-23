@@ -1,6 +1,6 @@
 <template>
   <div v-loading.fullscreen.lock="fullscreenLoading">
-      <h3 class="homeTitle">常用</h3>
+      <h3 class="homeTitle">{{ $t('common.commonly') }}</h3>
       <div  class="tool">
             <a :href="item.toolLink" v-for="(item,index) in toolArr.home" :key="index" target="_blank" :title="item.toolName">
              <div class="inlineBorder">
@@ -10,7 +10,7 @@
         </div>
       </a>
       </div>
-      <h3 class="homeTitle">vue</h3>
+      <h3 class="homeTitle">{{ $t('common.vue') }}</h3>
       <div  class="tool">
             <a :href="item.toolLink" v-for="(item,index) in toolArr.vue" :key="index" target="_blank"  :title="item.toolName">
              <div class="inlineBorder">
@@ -19,7 +19,7 @@
         </div>
       </a>
       </div>
-      <h3 class="homeTitle">微信</h3>
+      <h3 class="homeTitle">{{ $t('common.wechat') }}</h3>
       <div  class="tool">
             <a :href="item.toolLink" v-for="(item,index) in toolArr.wechart" :key="index" target="_blank"  :title="item.toolName">
              <div class="inlineBorder">
@@ -28,7 +28,7 @@
         </div>
       </a>
       </div>
-      <h3 class="homeTitle">友链</h3>
+      <h3 class="homeTitle">{{ $t('common.friendLink') }}</h3>
       <div  class="tool">
             <a :href="item.toolLink" v-for="(item,index) in toolArr.link" :key="index" target="_blank"  :title="item.toolName">
              <div class="inlineBorder">
@@ -37,7 +37,7 @@
         </div>
       </a>
       </div>
-      <h3 class="homeTitle">娱乐</h3>
+      <h3 class="homeTitle">{{ $t('common.entertainment') }}</h3>
       <div  class="tool">
             <a :href="item.toolLink" v-for="(item,index) in toolArr.entertainment" :key="index" target="_blank"  :title="item.toolName">
              <div class="inlineBorder">
@@ -55,7 +55,7 @@ export default {
   name: 'HelloWorld',
   data () {
     return {
-      toolArr:[],//资讯
+      toolArr:[],
       fullscreenLoading:false
     }
   },
@@ -66,7 +66,6 @@ export default {
           }).then(function(result) {
                this.fullscreenLoading = false;
               this.toolArr=result.data
-                // console.log(this.toolArr)
           }.bind(this))
      }
   },
@@ -74,12 +73,11 @@ export default {
      this.fullscreenLoading = true;
   },
   created() {
-      this. getToolJson()
+      this.getToolJson()
     }
     }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .tool{
     display: flex;
@@ -94,7 +92,7 @@ export default {
 .inlineBorder{
 width: 300px;
     height: 100px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 5px;
     position: relative;
     cursor: pointer;
@@ -102,13 +100,14 @@ width: 300px;
     margin: 6px 16px;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
+    background: var(--card-bg);
 }
 a h4{
-    color: #000;
+    color: var(--link-color);
 }
 a p{
     font-size: 12px;
-    color: #999;
+    color: var(--text-secondary);
     position: absolute;
     width: 80%;
     left: 10%;
@@ -116,7 +115,7 @@ a p{
     top: 60px;
 }
 .homeTitle{
-    color: #689eff;
+    color: var(--primary-color);
     text-align: left;
     padding-left: 16px;
 }
@@ -127,7 +126,7 @@ a p{
     width: 80px;
     height: 80px;
     border-radius: 80px;
-    border: 1px solid #689eff;
+    border: 1px solid var(--primary-color);
     z-index: 0;
 }
 </style>

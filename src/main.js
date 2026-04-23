@@ -6,6 +6,7 @@ import router from './router'
 import axios from 'axios'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
+import i18n from './i18n';
 
 Vue.config.productionTip = false
 Vue.prototype.$http = axios;
@@ -55,6 +56,7 @@ Vue.use(ElementUI)
 new Vue({
   el: '#app',
   router,
+  i18n,
   components: { App },
   template: '<App/>'
 })
