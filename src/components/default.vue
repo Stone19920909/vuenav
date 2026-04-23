@@ -26,14 +26,28 @@
                 </el-tabs>
         </el-col>
         <el-col  :xs="20" :sm="8" :md="4" :lg="4" :xl="4" class="rightInfo">
-            <!-- <el-card class="box-card">
+            <el-card class="box-card">
                 <div slot="header" class="clearfix">
-                    <span>推荐资讯</span>
+                    <span><i class="el-icon-menu"></i> 功能导航</span>
                 </div>
-                <div class="text item infoPage" @click="infoPage()">
-                    每日最新资讯
+                <div class="nav-list">
+                    <div class="nav-item" @click="goToPage('performance')">
+                        <i class="el-icon-data-analysis"></i>
+                        <span>性能分析</span>
+                        <el-tag type="primary" size="mini">Lighthouse</el-tag>
+                    </div>
+                    <div class="nav-item" @click="goToPage('recommendation')">
+                        <i class="el-icon-light-rain"></i>
+                        <span>智能推荐</span>
+                        <el-tag type="success" size="mini">AI推荐</el-tag>
+                    </div>
+                    <div class="nav-item" @click="goToPage('dashboard')">
+                        <i class="el-icon-pie-chart"></i>
+                        <span>数据仪表板</span>
+                        <el-tag type="warning" size="mini">Chart.js</el-tag>
+                    </div>
                 </div>
-                </el-card> -->
+            </el-card>
             <el-card class="box-card">
                 <div slot="header" class="clearfix">
                     <span>QQ群：564029328</span>
@@ -140,6 +154,9 @@ export default {
         else {
           this.backTopShow=false;
         }
+      },
+      goToPage(pageName) {
+        this.$router.push('/' + pageName);
       },
 　　_isMobile() {
 			let flag = navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)
@@ -249,6 +266,34 @@ export default {
     transform: rotate(360deg);
     -ms-transform: rotate(360deg);
     -webkit-transform: rotate(360deg);
+}
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #f5f7fa;
+}
+.nav-item:hover {
+    background: #ecf5ff;
+    transform: translateX(5px);
+}
+.nav-item i {
+    font-size: 18px;
+    margin-right: 10px;
+    color: #409eff;
+}
+.nav-item span {
+    flex: 1;
+    font-size: 14px;
+    color: #303133;
 }
 .group{
     margin-top: 20px;
