@@ -4,39 +4,27 @@
             <img src="./../../static/img/logo1.png" class="logo" alt="">
                 <el-tabs type="border-card" v-model="tactiveName">
                     <el-tab-pane>
-                         <span slot="label"><i class="el-icon-menu"></i> 主页</span>
+                         <span slot="label"><i class="el-icon-menu"></i> {{ $t('common.home') }}</span>
                        <Home></Home>
                     </el-tab-pane>
                     <el-tab-pane>
-                        <span slot="label"><i class="el-icon-date"></i> 工具</span>
+                        <span slot="label"><i class="el-icon-date"></i> {{ $t('common.tool') }}</span>
                         <Tool></Tool>  
                     </el-tab-pane>
                     <el-tab-pane>
-                         <span slot="label"><i class="el-icon-tickets"></i> 项目</span>
+                         <span slot="label"><i class="el-icon-tickets"></i> {{ $t('common.project') }}</span>
                         <Project></Project>
                     </el-tab-pane>
                     <el-tab-pane>
-                         <span slot="label"><i class="el-icon-tickets"></i> 机器人</span>
+                         <span slot="label"><i class="el-icon-tickets"></i> {{ $t('common.robot') }}</span>
                         <Robot></Robot>
                     </el-tab-pane>
-                    <!-- <el-tab-pane name="second">
-                          <span slot="label"><i class="el-icon-mobile-phone"></i> 资讯</span>
-                        <Info></Info>   
-                    </el-tab-pane> -->
                 </el-tabs>
         </el-col>
         <el-col  :xs="20" :sm="8" :md="4" :lg="4" :xl="4" class="rightInfo">
-            <!-- <el-card class="box-card">
-                <div slot="header" class="clearfix">
-                    <span>推荐资讯</span>
-                </div>
-                <div class="text item infoPage" @click="infoPage()">
-                    每日最新资讯
-                </div>
-                </el-card> -->
             <el-card class="box-card">
                 <div slot="header" class="clearfix">
-                    <span>QQ群：564029328</span>
+                    <span>{{ $t('common.qqGroup') }}：564029328</span>
                 </div>
                 <div class="text item infoPage">
                     <a  target="_blank" href="http://qm.qq.com/cgi-bin/qm/qr?k=_L5dAL0F86CYxC12Vsu0J8_wodMLOP8x">
@@ -46,55 +34,43 @@
                 </el-card>
             <el-card class="box-card group">
                 <div slot="header" class="clearfix">
-                    <span>微信公众号</span>
+                    <span>{{ $t('common.wechatOfficial') }}</span>
                 </div>
                 <div class="text item infoPage">
                       <img src="./../../static/img/wechart.jpg" class="wechart" alt="公众号: 学前端呢" title="公众号: 学前端呢">
-                      <p class="wechatDetals">扫码关注不迷路</p>
+                      <p class="wechatDetals">{{ $t('common.scanToFollow') }}</p>
                 </div>
                 </el-card>
             <el-card class="box-card advertisement">
                  <img src="./../../static/img/Advertisement.gif" class="adImg" alt="邮箱联系:dailiqiang_6@163.com" title="邮箱联系:dailiqiang_6@163.com">
                 </el-card>
-                <!-- <button type="button" class="back-top small" @click="backTop()" v-show="backTopShow">我要上天</button> -->
-               <img src="./../../static/img/top.png"  class="back-top small" @click="backTop()" v-show="backTopShow" alt="去顶部" title="去顶部">
+               <img src="./../../static/img/top.png"  class="back-top small" @click="backTop()" v-show="backTopShow" :alt="$t('common.backToTop')" :title="$t('common.backToTop')">
         </el-col>
         <el-col  :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="rightInfo">
            <footer class="bg-color">
                 <div class="info">
                     <div >
-                    DeLyQiang Web Navigation
+                    {{ $t('common.navigation') }}
                     </div> 
                     <div>
-                    前端技术导航，关注前端动态，分享、交流、保持友善。
+                    {{ $t('common.navDesc') }}
                     </div> 
-                    <div class="mHide">欢迎关注公众号: 学前端呢 </div>
+                    <div class="mHide">{{ $t('common.followOfficial') }} </div>
                     <div class="mHide">
-                    <a>DeLyQiang</a>　　　&copy;2018 DeLyQiang Web Navigation v1.0 
+                    <a>DeLyQiang</a>　　　{{ $t('common.copyright') }}
                     </div>
                     <div class="mHide">
                         <a href="mailto:dailiqiang_6@163.com">
-                    商业合作联系邮箱: dailiqiang_6@163.com
+                    {{ $t('common.contactEmail') }}
                         </a>
                     </div>
                 </div> 
-                <!-- <div class="infoLink">
-                    <div>
-                    友情链接
-                    </div> 
-                    <div>
-                    <a target="_blank" href="https://reactjs.org/">Reactjs</a>
-                    </div> 
-                    <div>
-                    <a target="_blank" href="https://cn.vuejs.org/v2/guide/">VUE2.0</a>
-                    </div>
-                </div> -->
                 <div class="info">
                     <div>
-                        微信公众号
+                        {{ $t('common.wechatOfficial') }}
                     </div>
                     <div>
-                         <img src="./../../static/img/wechart.jpg" class="wechart" alt="扫码关注不迷路,公众号:学前端呢" title="扫码关注不迷路,公众号:学前端呢">
+                         <img src="./../../static/img/wechart.jpg" class="wechart" :alt="$t('common.scanToFollow')" :title="$t('common.scanToFollow')">
                     </div> 
                 </div>
                 </footer>
@@ -147,10 +123,8 @@ export default {
 		},
 		locationRouter(){
             if (this._isMobile()) {
-                // alert("手机端");
                 this.$router.replace('/h5');
             } else {
-                // alert("pc端");
                 this.$router.replace('/');
             }
 		}
@@ -166,7 +140,6 @@ export default {
 
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style>
 .background{
     position: absolute;
@@ -179,34 +152,39 @@ export default {
 }
 .el-tabs__nav-scroll {
     overflow: hidden;
-    background-color: #689eff !important;
+    background-color: var(--tab-bg) !important;
 }
 .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active {
-    color: #689eff !important;
+    color: var(--tab-active-text) !important;
       font-weight: bold;
 }
 .el-tabs--border-card>.el-tabs__header .el-tabs__item {
-    color: #fff !important;
+    color: var(--tab-text) !important;
 }
 .el-tabs--border-card>.el-tabs__header .el-tabs__item:not(.is-disabled):hover {
-    color: #fff !important;
+    color: var(--tab-text) !important;
 }
 .el-tabs--border-card>.el-tabs__header .el-tabs__item.is-active:hover {
-    color: #689eff !important;
+    color: var(--tab-active-text) !important;
 }
 .el-card__header {
     padding: 9px 20px;
-    border-bottom: 1px solid #ebeef5;
+    border-bottom: 1px solid var(--border-light);
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    background: #689eff;
-    color:#fff;
+    background: var(--tab-bg);
+    color: var(--tab-text);
     font-size: 14px;
 }
 .el-card__body{
-    color: #689eff;
+    color: var(--primary-color);
     font-size: 14px;
     padding: 9px 20px;
+    background: var(--card-bg);
+}
+.el-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
 }
 .rightInfo{
     margin-left: 15px;
@@ -258,6 +236,7 @@ export default {
 }
 .wechatDetals{
     margin: 0;
+    color: var(--text-secondary);
 }
 .advertisement{
     margin-top: 20px;
@@ -283,7 +262,7 @@ export default {
   bottom: 0;
   width: 100%;
   height: 120px;
-  color: #fff;
+  color: var(--footer-text);
   padding-top: 10px;
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
@@ -301,7 +280,7 @@ export default {
       flex-wrap: wrap;
 }
 footer a {
-  color: #fff;
+  color: var(--footer-text);
 }
 footer .info {
   width: 35%;
@@ -316,10 +295,17 @@ footer .infoLink{
   line-height:20px;
 }
 .bg-color {
-  background-color: #689eff;
+  background-color: var(--footer-bg);
 }
 .info .wechart{
     width: 80px;
+}
+.el-tabs--border-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+}
+.el-tabs__content {
+    background: var(--card-bg);
 }
 @media screen and (max-width:992px) {
   .colRela {

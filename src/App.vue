@@ -1,10 +1,30 @@
 <template>
   <div id="app">
+    <div class="settings-bar">
+      <el-tooltip :content="$t('common.theme')" placement="bottom">
+        <button class="settings-btn theme-btn" @click="toggleTheme">
+          <i v-if="isDark" class="el-icon-sunny"></i>
+          <i v-else class="el-icon-moon"></i>
+        </button>
+      </el-tooltip>
+      <el-tooltip :content="$t('common.language')" placement="bottom">
+        <el-dropdown @command="changeLanguage">
+          <button class="settings-btn lang-btn">
+            <i class="el-icon-coin"></i>
+          </button>
+          <el-dropdown-menu slot="dropdown">
+            <el-dropdown-item command="zh" :disabled="$i18n.locale === 'zh'">
+              {{ $t('common.chinese') }}
+            </el-dropdown-item>
+            <el-dropdown-item command="en" :disabled="$i18n.locale === 'en'">
+              {{ $t('common.english') }}
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </el-dropdown>
+      </el-tooltip>
+    </div>
     <div class="background">
-            <!-- <iframe class="baniframe" sandbox="allow-scripts allow-same-origin" id="mh" src="http://www.jq22.com/js/a3.html"></iframe> -->
-            <!-- <iframe class="baniframe" sandbox="allow-scripts allow-same-origin" id="mh" src="http://wogeshi.lidongliang4444.cn/sh/sh.html"></iframe> -->
-        </div>
-    <!-- <img src="./assets/logo.png"> -->
+    </div>
     <router-view/>
   </div>
 </template>
@@ -14,13 +34,37 @@ export default {
   name: 'App',
 	data() {
 		return{
-		//   clientHeight: '',  // 这里是给到了一个默认值 （这个很重要）
+      isDark: false
 		}
 	},
   watch: {
 
         },
 	methods: {
+    initTheme() {
+      const savedTheme = localStorage.getItem('theme')
+      if (savedTheme === 'dark') {
+        this.isDark = true
+        document.documentElement.setAttribute('data-theme', 'dark')
+      } else {
+        this.isDark = false
+        document.documentElement.setAttribute('data-theme', 'light')
+      }
+    },
+    toggleTheme() {
+      this.isDark = !this.isDark
+      if (this.isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        localStorage.setItem('theme', 'dark')
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light')
+        localStorage.setItem('theme', 'light')
+      }
+    },
+    changeLanguage(lang) {
+      this.$i18n.locale = lang
+      localStorage.setItem('language', lang)
+    },
 　　_isMobile() {
 			let flag = navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)
 			return flag;
@@ -33,117 +77,94 @@ export default {
 				}
 		}
 	},
- mounted() {
+  created() {
+    this.initTheme()
+  },
+  mounted() {
 	  this.locationRouter()
 	  var that = this;
     window.onresize = function temp() {
 		that.locationRouter()
 	};
-	
-	
-
   }
 
 }
 
 </script>
 
+<style>
+@import './assets/styles/theme.css';
+</style>
+
 <style scoped>
-::-moz-selection{background:#ff07f6;color: #fff;} 
-::selection {
-    background: #ff07f6;
-	color: #fff;
-}
-body{
-    margin: 0;
-    background-image: url(https://www.sqyai.com/zb_users/theme/brieflee/style/images/bg.png);
-    background-color: #FBFBFB;
-}
 #app {
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
-  color: #2c3e50;
+  color: var(--text-color);
   margin-top:85px;
 }
+
+.settings-bar {
+  position: fixed;
+  top: 10px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  gap: 10px;
+}
+
+.settings-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+  color: var(--primary-color);
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.settings-btn:hover {
+  transform: scale(1.1);
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.theme-btn i,
+.lang-btn i {
+  font-size: 20px;
+}
+
 .baniframe{
   width: 100%;
   height: 100%;
 }
 
-#app::-webkit-scrollbar{/*滚动条整体部分，其中的属性有width,height,background,border等（就和一个块级元素一样）（位置1）*/
+#app::-webkit-scrollbar{
 			width:3px;
 			height:10px;
 	}
-	/* #app::-webkit-scrollbar-button{/*滚动条两端的按钮，可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果（位置2）*/
-			/* background:#74D334;
-	} */
-	#app::-webkit-scrollbar-track{/*外层轨道，可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果（位置3）*/
-			background:#fff;
+#app::-webkit-scrollbar-track{
+			background: var(--scrollbar-track);
 	}
-	#app::-webkit-scrollbar-track-piece{/*内层轨道，滚动条中间部分（位置4）*/
-			background:#fff;
+#app::-webkit-scrollbar-track-piece{
+			background: var(--scrollbar-track);
 	}
-	#app::-webkit-scrollbar-thumb{/*滚动条里面可以拖动的那部分（位置5）*/
-		background:#FFA711;
+#app::-webkit-scrollbar-thumb{
+		background: var(--scrollbar-thumb);
 		border-radius:4px;
 	}
-	#app::-webkit-scrollbar-corner {/*边角（位置6）*/
+#app::-webkit-scrollbar-corner {
 		background:#82AFFF; 
 	}
-	#app::-webkit-scrollbar-resizer  {/*定义右下角拖动块的样式（位置7）*/
-		background:#FF0BEE;
-	}
-
-
-body::-webkit-scrollbar{/*滚动条整体部分，其中的属性有width,height,background,border等（就和一个块级元素一样）（位置1）*/
-			width:5px;
-			height:10px;
-	}
-	/* body::-webkit-scrollbar-button{/*滚动条两端的按钮，可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果（位置2）*/
-			/* background:#74D334;
-	} */
-	body::-webkit-scrollbar-track{/*外层轨道，可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果（位置3）*/
-			background:#fff;
-	}
-	body::-webkit-scrollbar-track-piece{/*内层轨道，滚动条中间部分（位置4）*/
-			background:#fff;
-	}
-	body::-webkit-scrollbar-thumb{/*滚动条里面可以拖动的那部分（位置5）*/
-		background:#FFA711;
-		border-radius:4px;
-	}
-	body::-webkit-scrollbar-corner {/*边角（位置6）*/
-		background:#82AFFF; 
-	}
-	body::-webkit-scrollbar-resizer  {/*定义右下角拖动块的样式（位置7）*/
-		background:#FF0BEE;
-	}
-
-
-
-html::-webkit-scrollbar{/*滚动条整体部分，其中的属性有width,height,background,border等（就和一个块级元素一样）（位置1）*/
-			width:5px;
-			height:10px;
-	}
-	/* html::-webkit-scrollbar-button{/*滚动条两端的按钮，可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果（位置2）*/
-			/* background:#74D334;
-	} */
-	html::-webkit-scrollbar-track{/*外层轨道，可以用display:none让其不显示，也可以添加背景图片，颜色改变显示效果（位置3）*/
-			background:#fff;
-	}
-	html::-webkit-scrollbar-track-piece{/*内层轨道，滚动条中间部分（位置4）*/
-			background:#fff;
-	}
-	html::-webkit-scrollbar-thumb{/*滚动条里面可以拖动的那部分（位置5）*/
-		background:#FFA711;
-		border-radius:4px;
-	}
-	html::-webkit-scrollbar-corner {/*边角（位置6）*/
-		background:#82AFFF; 
-	}
-	html::-webkit-scrollbar-resizer  {/*定义右下角拖动块的样式（位置7）*/
+#app::-webkit-scrollbar-resizer  {
 		background:#FF0BEE;
 	}
 </style>

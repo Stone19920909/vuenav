@@ -4,15 +4,45 @@
            <img src="./../../static/img/logo1.png" class="logoImg" alt="">
        </div>
        <div class="headerSeach" >
-           <el-input class="searchInput" v-model="search" @keyup.enter.native="bingSearch()"></el-input>
-           <el-button class="searchBtn" @click="bingSearch">Search</el-button>
+           <div class="search-wrapper">
+               <el-input 
+                   class="searchInput" 
+                   v-model="search" 
+                   :placeholder="$t('common.searchPlaceholder')"
+                   @keyup.enter.native="bingSearch()"
+                   @focus="showHistory = true"
+                   @blur="hideHistoryWithDelay"
+               >
+                   <i slot="prefix" class="el-input__icon el-icon-search"></i>
+               </el-input>
+               <el-button class="searchBtn" @click="bingSearch">{{ $t('common.search') }}</el-button>
+           </div>
+           <div class="search-history-dropdown" v-show="showHistory && searchHistory.length > 0">
+               <div class="history-header">
+                   <span>{{ $t('common.searchHistory') }}</span>
+                   <el-button type="text" size="mini" @click.stop="clearSearchHistory">
+                       {{ $t('common.clearHistory') }}
+                   </el-button>
+               </div>
+               <div class="history-list">
+                   <div 
+                       class="history-item" 
+                       v-for="(item, index) in searchHistory" 
+                       :key="index"
+                       @mousedown.prevent="selectHistory(item)"
+                   >
+                       <i class="el-icon-time"></i>
+                       <span>{{ item }}</span>
+                   </div>
+               </div>
+           </div>
        </div>
        <div class="bannerBack">
            <img  :src="banner">
        </div>
 
        <div id="commonly" class="toolBack">
-           <p><i class="el-icon-date" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>常用</p>
+           <p><i class="el-icon-date" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.commonly') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.home" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -22,7 +52,7 @@
            </ul>
        </div>
        <div  class="toolBack">
-           <p><i class="el-icon-date" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>vue</p>
+           <p><i class="el-icon-date" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.vue') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.vue" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -32,7 +62,7 @@
            </ul>
        </div>
        <div  class="toolBack">
-           <p><i class="el-icon-date" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>微信</p>
+           <p><i class="el-icon-date" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.wechat') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.wechart" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -42,7 +72,7 @@
            </ul>
        </div>
        <div  class="toolBack">
-           <p><i class="el-icon-date" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>友链</p>
+           <p><i class="el-icon-date" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.friendLink') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.link" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -52,7 +82,7 @@
            </ul>
        </div>
        <div  class="toolBack">
-           <p><i class="el-icon-date" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>娱乐</p>
+           <p><i class="el-icon-date" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.entertainment') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.entertainment" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -62,7 +92,7 @@
            </ul>
        </div>
        <div id="tool"   class="toolBack">
-            <p><i class="el-icon-goods" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>工具</p>
+            <p><i class="el-icon-goods" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.tool') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.result" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -72,7 +102,7 @@
            </ul>
        </div>
        <div id="product"  class="toolBack">
-          <p><i class="el-icon-edit-outline" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>项目</p>
+          <p><i class="el-icon-edit-outline" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.project') }}</p>
            <ul class="toolList">
                <li  v-for="(item,index) in toolArr.project" :key="index">
                     <a :href="item.toolLink" target="_blank" :title="item.toolName">
@@ -97,7 +127,7 @@
            </ul>
        </div>
        <div id="chat"  class="toolBack">
-           <p><i class="el-icon-message" style="font-size: 20px;color: #2774fd;margin-top:5px;"></i>陪聊</p>
+           <p><i class="el-icon-message" style="font-size: 20px;color: var(--primary-color);margin-top:5px;"></i>{{ $t('common.chat') }}</p>
            <iframe :src="src"></iframe>
            <p class="copy">Copy©2019 dlq.CN Hou mian Do Shi Xia Bian De</p>
        </div>
@@ -106,51 +136,51 @@
            <ul>
                <li data-index='0' :class="ins==0?'active':''" @click="active(0)"   v-if="ins!=0">
                    <a href="#commonly">
-                        <i class="el-icon-date" style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a href="#commonly" >常用</a>
+                        <i class="el-icon-date" style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a href="#commonly" >{{ $t('common.commonly') }}</a>
                    </a>
                </li>
                <li data-index='0' :class="ins==0?'active':''" @click="active()"  v-else-if="ins==0" >
                    <a href="#top">
-                        <i class="el-icon-arrow-up"  style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a >回顶部</a>
+                        <i class="el-icon-arrow-up"  style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a >{{ $t('common.backToTop') }}</a>
                    </a>
                </li>
                <li data-index='1' :class="ins==1?'active':''" @click="active(1)" v-if="ins!=1">
                    <a href="#tool">
-                        <i class="el-icon-goods"  style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a href="#tool" >工具</a> 
+                        <i class="el-icon-goods"  style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a href="#tool" >{{ $t('common.tool') }}</a> 
                    </a>
                </li>
                <li data-index='1' :class="ins==1?'active':''" @click="active()"   v-else-if="ins==1">
                    <a href="#top">
-                        <i class="el-icon-arrow-up"   style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a>回顶部</a>
+                        <i class="el-icon-arrow-up"   style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a>{{ $t('common.backToTop') }}</a>
                    </a>
                </li>
                <li data-index='2' :class="ins==2?'active':''" @click="active(2)"  v-if="ins!=2" >
                     <a href="#product" >
-                        <i class="el-icon-edit-outline"   style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a href="#product">项目</a>
+                        <i class="el-icon-edit-outline"   style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a href="#product">{{ $t('common.project') }}</a>
                     </a>
                </li>
                <li data-index='2' :class="ins==2?'active':''" @click="active()"  v-else-if="ins==2" >
                     <a href="#top">
-                        <i class="el-icon-arrow-up"   style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a>回顶部</a>
+                        <i class="el-icon-arrow-up"   style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a>{{ $t('common.backToTop') }}</a>
                     </a>
                </li>
 
                <li data-index='3' :class="ins==3?'active':''" @click="active(3)"  v-if="ins!=3"  >
                    <a href="#chat">
-                        <i class="el-icon-message"    style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a href="#chat" >陪聊</a>
+                        <i class="el-icon-message"    style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a href="#chat" >{{ $t('common.chat') }}</a>
                     </a>
                </li>
                <li :class="ins==3?'active':''" @click="active()"  v-else-if="ins==3" >
                     <a href="#top">
-                        <i class="el-icon-arrow-up"    style="font-size: 30px;color: #2774fd;margin-top:5px;"></i>
-                        <a>回顶部</a>
+                        <i class="el-icon-arrow-up"    style="font-size: 30px;color: var(--primary-color);margin-top:5px;"></i>
+                        <a>{{ $t('common.backToTop') }}</a>
                     </a>
                </li>
            </ul>
@@ -166,7 +196,7 @@ export default {
 		return{
             fullscreenLoading:false,
             ins:null,
-            toolArr:[],//json
+            toolArr:[],
              scroll: '',
              src: 'http://wogeshi.lidongliang4444.cn/04tulingRobot/',
             bannerArr:[
@@ -177,13 +207,47 @@ export default {
             ],
             banner:'http://pic.qqtn.com/up/2015-8/2015081016243210505.png',
             search:'',
-		//   clientHeight: '',  // 这里是给到了一个默认值 （这个很重要）
+            searchHistory: [],
+            showHistory: false,
+            hideTimer: null
 		}
 	},
 	methods: {
+        initSearchHistory() {
+            const savedHistory = localStorage.getItem('searchHistory')
+            if (savedHistory) {
+                this.searchHistory = JSON.parse(savedHistory)
+            }
+        },
+        saveSearchHistory(keyword) {
+            if (!keyword || keyword.trim() === '') return
+            const trimmedKeyword = keyword.trim()
+            const index = this.searchHistory.indexOf(trimmedKeyword)
+            if (index > -1) {
+                this.searchHistory.splice(index, 1)
+            }
+            this.searchHistory.unshift(trimmedKeyword)
+            if (this.searchHistory.length > 10) {
+                this.searchHistory.pop()
+            }
+            localStorage.setItem('searchHistory', JSON.stringify(this.searchHistory))
+        },
+        selectHistory(keyword) {
+            this.search = keyword
+            this.showHistory = false
+            this.bingSearch()
+        },
+        clearSearchHistory() {
+            this.searchHistory = []
+            localStorage.removeItem('searchHistory')
+        },
+        hideHistoryWithDelay() {
+            this.hideTimer = setTimeout(() => {
+                this.showHistory = false
+            }, 200)
+        },
         active (num) {
             this.ins=num
-            // console.log(num,'点了第几个')
         },
 　　_isMobile() {
 			let flag = navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)
@@ -197,15 +261,16 @@ export default {
             }
         },
         bingSearch(){
-            window.location.href='https://cn.bing.com/search?q='+this.search
-            console.log('点击了搜索')
+            if (this.search && this.search.trim()) {
+                this.saveSearchHistory(this.search)
+                window.location.href='https://cn.bing.com/search?q='+encodeURIComponent(this.search)
+            }
         },
         getToolJson () {
             this.$http.get('static/tool.json',{
             }).then(function(result) {
                 this.fullscreenLoading = false;
                 this.toolArr=result.data
-                    // console.log(this.toolArr,'这是数据')
             }.bind(this))
         },
       handleScroll () {
@@ -224,6 +289,9 @@ export default {
     }
 
 	},
+    created() {
+        this.initSearchHistory()
+    },
  mounted() {
      this.fullscreenLoading = true;
      window.addEventListener('scroll', this.handleScroll, true)
@@ -231,7 +299,6 @@ export default {
       this.getToolJson()
 	  var that = this;
     window.onresize = function temp() {
-			//  console.log('浏览器宽度')
 			 that.locationRouter()
 	};
   }
@@ -251,11 +318,6 @@ a,a:hover,a:active,a:visited,a:link,a:focus{
     background: none;
     text-decoration: none;
 }
-::-moz-selection{background:#ff07f6;color: #fff;} 
-::selection {
-    background: #ff07f6;
-	color: #fff;
-}
 html{
      width: 100%;
     height: 100%;
@@ -264,8 +326,8 @@ body{
     width: 100%;
     height: 100%;
     margin: 0;
-    background-image: url(https://www.sqyai.com/zb_users/theme/brieflee/style/images/bg.png);
-    background-color: #FBFBFB;
+    background-image: var(--bg-image);
+    background-color: var(--bg-color);
 }
 .baniframe{
   width: 100%;
@@ -288,6 +350,12 @@ margin-bottom: 10px;
     width: 100%;
     margin: 0;
     display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.search-wrapper {
+    width: 100%;
+    display: flex;
 }
 .searchInput{
     width: 80%;
@@ -296,24 +364,73 @@ margin-bottom: 10px;
     border-radius: 0;
 }
 .searchInput input{
-    border: 1px solid #2774fd;
+    border: 1px solid var(--input-border);
+    border-radius: 0;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text-color);
+}
+.searchInput input:hover{
+    border: 1px solid var(--input-border);
     border-radius: 0;
     outline: none;
 }
-.searchInput input:hover{
-    border: 1px solid #2774fd;
-    border-radius: 0;
-    outline: none;
+.searchInput input:focus {
+    border-color: var(--primary-color);
 }
 .headerSeach .searchBtn,.headerSeach .searchBtn:focus{
     width: 20%;
     margin: 0;
     text-align: center;
     border:none;
-    background: #2774fd;
+    background: var(--primary-color);
     color: #fff;
     border-radius: 0;
     padding: 0;
+}
+.search-history-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 80%;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.history-list {
+    padding: 4px 0;
+}
+.history-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.history-item:hover {
+    background: var(--bg-color);
+}
+.history-item i {
+    margin-right: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+.history-item span {
+    color: var(--text-color);
+    font-size: 14px;
 }
 .bannerBack{
     width: 100%;
@@ -331,26 +448,23 @@ margin-bottom: 10px;
     left: 0;
 }
 .footer ul{
-    /* width: 100%; */
     list-style: none;
     display: flex;
     padding: 0;
     margin: 0;
-    background: #fff;
+    background: var(--card-bg);
 
 }
 .footer ul li{
     width: 25%;
     height: 65px;
-    /* line-height: 65px; */
     text-align: center;
-    /* border: 1px solid #2774fd; */
 }
 .footer ul li.active{
-    color: #2774fd;
+    color: var(--primary-color);
 }
 .footer ul li.active a{
-    color: #333;
+    color: var(--text-color);
 }
 .footer ul li i{
     display: inline-block;
@@ -359,21 +473,22 @@ margin-bottom: 10px;
 }
 .footer ul li a{
 text-decoration: none;
-color: #333;
+color: var(--text-light);
 }
 .toolBack{
-    background: #fff;
+    background: var(--card-bg);
     text-align: left;
     padding:0 13px;
     margin-top: 15px;
-    border: 1px solid #eee;
-    box-shadow: 5px 5px  10px 0 rgba(0,0,0,0.06);
+    border: 1px solid var(--card-border);
+    box-shadow: 5px 5px  10px 0 var(--shadow-color);
     border-radius: 5px;
 }
 .toolBack p{
     padding: 0;
     margin: 0;
-    border-bottom: 1px dashed #eee;
+    border-bottom: 1px dashed var(--border-light);
+    color: var(--text-color);
 }
 .toolBack p i{
   margin-right: 13px;
@@ -381,7 +496,7 @@ color: #333;
 }
 .toolList{
     text-align: left;
-    background: #fff;
+    background: var(--card-bg);
 }
 .toolList li{
     display: inline-block;
@@ -391,7 +506,7 @@ color: #333;
     text-align: center;
 }
 .toolList li a{
-    color: #666;
+    color: var(--text-light);
 }
 iframe{
     width: 100%;
@@ -401,8 +516,8 @@ iframe{
    #chat .copy{
         font-size: 14px;
         text-align: center;
-        /* margin-bottom: 15px; */
         border: none;
         margin-bottom: 35px;
+        color: var(--text-secondary);
 }
 </style>
