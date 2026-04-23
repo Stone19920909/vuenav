@@ -21,6 +21,15 @@
       </div>
     </el-card>
 
+    <el-alert
+      v-if="warning"
+      :title="warning"
+      type="warning"
+      :closable="false"
+      show-icon
+      class="warning-alert">
+    </el-alert>
+
     <el-row :gutter="20" v-if="scores">
       <el-col :span="6" v-for="(score, key) in scores" :key="key">
         <el-card class="score-card">
@@ -28,7 +37,10 @@
             <div class="score-circle" :style="getScoreColor(score)">
               <span class="score-value">{{ score }}</span>
             </div>
-            <div class="score-label">{{ getScoreLabel(key) }}</div>
+            <div class="score-label">
+              {{ getScoreLabel(key) }}
+              <el-tag v-if="isMockData" type="warning" size="mini" style="margin-left: 5px;">示例</el-tag>
+            </div>
           </div>
         </el-card>
       </el-col>
@@ -141,6 +153,8 @@ export default {
       url: '',
       loading: false,
       error: '',
+      warning: '',
+      isMockData: false,
       scores: null,
       labData: [],
       opportunities: []
@@ -159,6 +173,8 @@ export default {
 
       this.loading = true
       this.error = ''
+      this.warning = ''
+      this.isMockData = false
       this.scores = null
       this.labData = []
       this.opportunities = []
@@ -166,7 +182,7 @@ export default {
       try {
         const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(this.url)}&strategy=desktop&category=performance&category=accessibility&category=best-practices&category=seo`
         
-        const response = await this.$http.get(apiUrl)
+        const response = await this.$http.get(apiUrl, { timeout: 30000 })
         
         if (response.data && response.data.lighthouseResult) {
           const result = response.data.lighthouseResult
@@ -211,7 +227,21 @@ export default {
         }
       } catch (err) {
         console.error('性能分析失败:', err)
-        this.error = '性能分析失败，请检查网络连接或URL是否正确。如果您在中国大陆，可能需要科学上网才能访问Google PageSpeed Insights API。'
+        
+        let errorMessage = '无法连接到Google PageSpeed Insights API'
+        if (err.message) {
+          errorMessage += ': ' + err.message
+        }
+        if (err.code === 'ECONNABORTED') {
+          errorMessage = '请求超时，请检查网络连接'
+        }
+        if (err.response && err.response.status) {
+          errorMessage += ' (HTTP状态码: ' + err.response.status + ')'
+        }
+        
+        this.error = errorMessage
+        this.warning = '由于无法获取实时数据，下方显示的是示例分析数据，仅供参考。'
+        this.isMockData = true
         this.showMockData()
       } finally {
         this.loading = false
@@ -388,6 +418,11 @@ export default {
 
 .sample-item li {
   margin-bottom: 5px;
+}
+
+.warning-alert {
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .error-alert {

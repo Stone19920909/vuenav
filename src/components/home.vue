@@ -2,50 +2,50 @@
   <div v-loading.fullscreen.lock="fullscreenLoading">
       <h3 class="homeTitle">常用</h3>
       <div  class="tool">
-            <a :href="item.toolLink" v-for="(item,index) in toolArr.home" :key="index" target="_blank" :title="item.toolName">
+            <div v-for="(item,index) in toolArr.home" :key="index" @click="trackAndOpen(item, '常用网站')" style="cursor: pointer;">
              <div class="inlineBorder">
                   <img class="toolBackImg" :src="item.toolImg" alt="">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-      </a>
+      </div>
       </div>
       <h3 class="homeTitle">vue</h3>
       <div  class="tool">
-            <a :href="item.toolLink" v-for="(item,index) in toolArr.vue" :key="index" target="_blank"  :title="item.toolName">
+            <div v-for="(item,index) in toolArr.vue" :key="index" @click="trackAndOpen(item, 'Vue资源')" style="cursor: pointer;">
              <div class="inlineBorder">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-      </a>
+      </div>
       </div>
       <h3 class="homeTitle">微信</h3>
       <div  class="tool">
-            <a :href="item.toolLink" v-for="(item,index) in toolArr.wechart" :key="index" target="_blank"  :title="item.toolName">
+            <div v-for="(item,index) in toolArr.wechart" :key="index" @click="trackAndOpen(item, '微信资源')" style="cursor: pointer;">
              <div class="inlineBorder">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-      </a>
+      </div>
       </div>
       <h3 class="homeTitle">友链</h3>
       <div  class="tool">
-            <a :href="item.toolLink" v-for="(item,index) in toolArr.link" :key="index" target="_blank"  :title="item.toolName">
+            <div v-for="(item,index) in toolArr.link" :key="index" @click="trackAndOpen(item, '友情链接')" style="cursor: pointer;">
              <div class="inlineBorder">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-      </a>
+      </div>
       </div>
       <h3 class="homeTitle">娱乐</h3>
       <div  class="tool">
-            <a :href="item.toolLink" v-for="(item,index) in toolArr.entertainment" :key="index" target="_blank"  :title="item.toolName">
+            <div v-for="(item,index) in toolArr.entertainment" :key="index" @click="trackAndOpen(item, '娱乐休闲')" style="cursor: pointer;">
              <div class="inlineBorder">
                   <img class="toolBackImg" :src="item.toolImg" alt="">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-      </a>
+      </div>
       </div>
   </div>
 </template>
@@ -66,8 +66,40 @@ export default {
           }).then(function(result) {
                this.fullscreenLoading = false;
               this.toolArr=result.data
-                // console.log(this.toolArr)
           }.bind(this))
+     },
+     
+     trackAndOpen(item, category) {
+       this.trackClick(item, category)
+       if (item.toolLink) {
+         window.open(item.toolLink, '_blank')
+       }
+     },
+     
+     trackClick(item, category) {
+       try {
+         let behaviorData = JSON.parse(localStorage.getItem('userBehaviorData') || '{}')
+         if (!behaviorData.clickHistory) {
+           behaviorData.clickHistory = []
+         }
+         
+         const clickRecord = {
+           toolId: item.toolId || item.toolName,
+           toolName: item.toolName,
+           toolLink: item.toolLink,
+           category: category,
+           action: '点击',
+           source: '首页',
+           timestamp: Date.now()
+         }
+         
+         behaviorData.clickHistory.unshift(clickRecord)
+         behaviorData.clickHistory = behaviorData.clickHistory.slice(0, 50)
+         
+         localStorage.setItem('userBehaviorData', JSON.stringify(behaviorData))
+       } catch (e) {
+         console.error('记录点击行为失败:', e)
+       }
      }
   },
   mounted() {

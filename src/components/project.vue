@@ -2,41 +2,41 @@
 <div>
     <h3 class="homeTitle">myProject</h3>
         <div  class="tool">
-        <a :href="item.toolLink" v-for="(item,index) in toolArr.project" :key="index" target="_blank"  :title="item.toolName">
+        <div v-for="(item,index) in toolArr.project" :key="index" @click="trackAndOpen(item, '项目案例')" style="cursor: pointer;">
                 <div class="inlineBorder">
                     <img class="toolBackImg" :src="item.toolImg" alt="">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-        </a>
+        </div>
     </div>
     <h3 class="homeTitle">小资H5</h3>
         <div  class="tool">
-        <a :href="item.toolLink" v-for="(item,index) in toolArr.xiaozi" :key="index" target="_blank"  :title="item.toolName">
+        <div v-for="(item,index) in toolArr.xiaozi" :key="index" @click="trackAndOpen(item, 'H5案例')" style="cursor: pointer;">
                 <div class="inlineBorder">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-        </a>
+        </div>
     </div>
     <h3 class="homeTitle">pilipaH5</h3>
         <div  class="tool">
-        <a :href="item.toolLink" v-for="(item,index) in toolArr.pilipa" :key="index" target="_blank"  :title="item.toolName">
+        <div v-for="(item,index) in toolArr.pilipa" :key="index" @click="trackAndOpen(item, 'H5案例')" style="cursor: pointer;">
                 <div class="inlineBorder">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-        </a>
+        </div>
     </div>
     <h3 class="homeTitle">微信扫码的h5</h3>
         <div  class="tool">
-        <a :href="item.toolLink" v-for="(item,index) in toolArr.wechartProject" :key="index" target="_blank"  :title="item.toolName">
+        <div v-for="(item,index) in toolArr.wechartProject" :key="index" @click="trackAndOpen(item, '微信H5')" style="cursor: pointer;">
                 <div class="inlineBorder">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
                 <img class="qRcode" :src="item.toolImg" alt="">
         </div>
-        </a>
+        </div>
     </div>
   </div>
 </template>
@@ -56,6 +56,39 @@ export default {
           }).then(function(result) {
               this.toolArr=result.data
           }.bind(this))
+     },
+     
+     trackAndOpen(item, category) {
+       this.trackClick(item, category)
+       if (item.toolLink) {
+         window.open(item.toolLink, '_blank')
+       }
+     },
+     
+     trackClick(item, category) {
+       try {
+         let behaviorData = JSON.parse(localStorage.getItem('userBehaviorData') || '{}')
+         if (!behaviorData.clickHistory) {
+           behaviorData.clickHistory = []
+         }
+         
+         const clickRecord = {
+           toolId: item.toolId || item.toolName,
+           toolName: item.toolName,
+           toolLink: item.toolLink,
+           category: category,
+           action: '点击',
+           source: '项目页面',
+           timestamp: Date.now()
+         }
+         
+         behaviorData.clickHistory.unshift(clickRecord)
+         behaviorData.clickHistory = behaviorData.clickHistory.slice(0, 50)
+         
+         localStorage.setItem('userBehaviorData', JSON.stringify(behaviorData))
+       } catch (e) {
+         console.error('记录点击行为失败:', e)
+       }
      }
   },
   created() {

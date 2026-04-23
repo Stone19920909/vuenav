@@ -107,6 +107,17 @@
             <el-button type="text" size="small" @click="clearBehaviorData">清除数据</el-button>
           </div>
           <div class="behavior-content">
+            <el-alert
+              title="💡 如何生成行为数据？"
+              type="info"
+              :closable="false"
+              show-icon
+              style="margin-bottom: 15px;">
+              <template slot="default">
+                <p style="margin: 5px 0;">点击左侧推荐内容或首页的工具链接，系统会自动记录您的浏览行为。</p>
+                <p style="margin: 5px 0;">行为数据越多，推荐越精准！</p>
+              </template>
+            </el-alert>
             <h4>最近浏览</h4>
             <div class="recent-list">
               <div class="recent-item" v-for="(item, index) in recentHistory" :key="index">
@@ -117,7 +128,7 @@
                 <el-tag size="mini">{{ item.action }}</el-tag>
               </div>
             </div>
-            <el-empty v-if="recentHistory.length === 0" description="暂无浏览记录" :image-size="60"></el-empty>
+            <el-empty v-if="recentHistory.length === 0" description="暂无浏览记录，点击推荐内容开始记录" :image-size="60"></el-empty>
 
             <h4 style="margin-top: 20px;">偏好分类</h4>
             <div class="category-list">
@@ -256,10 +267,23 @@ export default {
           this.generateSimilarItems()
         } else {
           this.generateMockRecommendations()
+          this.generateSimilarItems()
+          this.setMockUserStats()
         }
       } catch (e) {
         console.error('加载行为数据失败:', e)
         this.generateMockRecommendations()
+        this.generateSimilarItems()
+        this.setMockUserStats()
+      }
+    },
+
+    setMockUserStats() {
+      this.userStats = {
+        totalClicks: 12,
+        totalSearches: 5,
+        visitedPages: 8,
+        favoriteCategories: 3
       }
     },
 
