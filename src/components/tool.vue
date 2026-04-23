@@ -1,12 +1,12 @@
 <template>
   <div class="tool">
-      <a :href="item.toolLink" v-for="(item,index) in toolArr.result" :key="index" target="_blank"  :title="item.toolName">
+      <div v-for="(item,index) in toolArr.result" :key="index" @click="trackAndOpen(item, '开发工具')" style="cursor: pointer;">
              <div class="inlineBorder">
                   <img class="toolBackImg" :src="item.toolImg" alt="">
                 <h4>{{item.toolName}}</h4>
                 <p>{{item.toolDetails}}</p>
         </div>
-      </a>
+      </div>
   </div>
 </template>
 
@@ -25,6 +25,39 @@ export default {
           }).then(function(result) {
               this.toolArr=result.data
           }.bind(this))
+     },
+     
+     trackAndOpen(item, category) {
+       this.trackClick(item, category)
+       if (item.toolLink) {
+         window.open(item.toolLink, '_blank')
+       }
+     },
+     
+     trackClick(item, category) {
+       try {
+         let behaviorData = JSON.parse(localStorage.getItem('userBehaviorData') || '{}')
+         if (!behaviorData.clickHistory) {
+           behaviorData.clickHistory = []
+         }
+         
+         const clickRecord = {
+           toolId: item.toolId || item.toolName,
+           toolName: item.toolName,
+           toolLink: item.toolLink,
+           category: category,
+           action: '点击',
+           source: '工具页面',
+           timestamp: Date.now()
+         }
+         
+         behaviorData.clickHistory.unshift(clickRecord)
+         behaviorData.clickHistory = behaviorData.clickHistory.slice(0, 50)
+         
+         localStorage.setItem('userBehaviorData', JSON.stringify(behaviorData))
+       } catch (e) {
+         console.error('记录点击行为失败:', e)
+       }
      }
   },
   created() {
