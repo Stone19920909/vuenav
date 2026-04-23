@@ -29,6 +29,11 @@ export default {
     navDesc: '前端技术导航，关注前端动态，分享、交流、保持友善。',
     followOfficial: '欢迎关注公众号: 学前端呢',
     copyright: '©2018 DeLyQiang Web Navigation v1.0',
-    contactEmail: '商业合作联系邮箱: dailiqiang_6@163.com'
+    contactEmail: '商业合作联系邮箱: dailiqiang_6@163.com',
+    myProject: '我的项目',
+    xiaoziH5: '小资H5',
+    pilipaH5: '噼里啪H5',
+    wechatQrH5: '微信扫码H5',
+    robotPlaceholder: '写点东西嘛 (* ￣3)(ε￣ *)'
   }
 }

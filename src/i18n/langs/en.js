@@ -29,6 +29,11 @@ export default {
     navDesc: 'Frontend tech navigation, follow frontend trends, share, communicate, stay friendly.',
     followOfficial: 'Follow official account: 学前端呢',
     copyright: '©2018 DeLyQiang Web Navigation v1.0',
-    contactEmail: 'Business contact: dailiqiang_6@163.com'
+    contactEmail: 'Business contact: dailiqiang_6@163.com',
+    myProject: 'My Projects',
+    xiaoziH5: 'Xiaozi H5',
+    pilipaH5: 'Pilipa H5',
+    wechatQrH5: 'WeChat QR H5',
+    robotPlaceholder: 'Say something (* ￣3)(ε￣ *)'
   }
 }

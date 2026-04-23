@@ -15,7 +15,7 @@ export default {
   name: 'HelloWorld',
   data () {
     return {
-      toolArr:[],//资讯
+      toolArr:[],
     }
   },
     methods: {
@@ -28,12 +28,11 @@ export default {
      }
   },
   created() {
-      this. getToolJson()
+      this.getToolJson()
     }
     }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
 .tool{
     display: flex;
@@ -47,7 +46,7 @@ export default {
 .inlineBorder{
 width: 300px;
     height: 100px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 5px;
     position: relative;
     cursor: pointer;
@@ -55,13 +54,14 @@ width: 300px;
     margin: 6px 16px;
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
+    background: var(--card-bg);
 }
 a h4{
-    color: #000;
+    color: var(--link-color);
 }
 a p{
     font-size: 12px;
-    color: #999;
+    color: var(--text-secondary);
     position: absolute;
     width: 80%;
     left: 10%;
@@ -75,7 +75,7 @@ a p{
     width: 80px;
     height: 80px;
     border-radius: 80px;
-    border: 1px solid #689eff;
+    border: 1px solid var(--primary-color);
     z-index: 0;
 }
 </style>

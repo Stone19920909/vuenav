@@ -10,25 +10,20 @@ export default {
   data () {
     return {
       src: 'http://wogeshi.lidongliang4444.cn/04tulingRobot/',
-      toolArr:[],//资讯
+      toolArr:[],
       input:'',
-        // 聊天数组
         messageList: [],
-        // 输入的聊天内容
         message: ""
     }
   },
     methods: {
         send() {
             if (this.message == "") {
-                alert("写点东西嘛 (* ￣3)(ε￣ *)");
+                alert(this.$t('common.robotPlaceholder'));
                 return;
             }
-            // 获取输入的内容
-            // 添加到数组中
             this.messageList.push({
                 message: this.message,
-                // 标记当前这条数据处理是男的 还是女的 发送的
                 isBoy: true
             });
             this.$http.post('http://www.tuling123.com/openapi/api',{
@@ -41,11 +36,9 @@ export default {
                     message: result.data.text
                 });
                 setTimeout(() => {
-                    // 虽然Vue不建议操纵dom元素但是Vue原生搞不定的时候还是可以操纵dom的
                     $('.content').scrollTop(9999999999);
                 }, 10);
             }.bind(this))
-            // 清空
             this.message = "";
         },
   },
@@ -54,7 +47,6 @@ export default {
     }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
  * {
         margin: 0;
@@ -68,7 +60,7 @@ export default {
       #container {
         width: 100%;
         min-height: 650px;
-        background: #fff;
+        background: var(--card-bg);
       }
       #container iframe{
         width: 100%;
