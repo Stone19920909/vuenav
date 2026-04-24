@@ -9,6 +9,12 @@
                     </el-button>
                 </div>
             </div>
+            <div class="headerSeach">
+                <el-input class="searchInput" v-model="search" placeholder="搜索..." @keyup.enter.native="bingSearch()"></el-input>
+                <el-button class="searchBtn" @click="bingSearch">
+                    <i class="el-icon-search"></i>
+                </el-button>
+            </div>
             <el-tabs type="border-card" v-model="tactiveName" class="main-tabs">
                 <el-tab-pane>
                     <span slot="label"><i class="el-icon-menu"></i> 主页</span>
@@ -166,7 +172,8 @@ export default {
             backTopShow: false,
             showThemePanel: false,
             PRESET_THEMES: PRESET_THEMES,
-            customTheme: { ...DEFAULT_THEME }
+            customTheme: { ...DEFAULT_THEME },
+            search: ''
         }
     },
     created() {
@@ -197,6 +204,11 @@ export default {
                 this.backTopShow = true
             } else {
                 this.backTopShow = false
+            }
+        },
+        bingSearch() {
+            if (this.search.trim()) {
+                window.location.href = 'https://cn.bing.com/search?q=' + encodeURIComponent(this.search)
             }
         },
         isCurrentTheme(colors) {
@@ -247,6 +259,53 @@ export default {
 
 .theme-btn:hover {
     color: var(--primary-dark);
+}
+
+.headerSeach {
+    width: 100%;
+    margin: 0 0 20px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.searchInput {
+    flex: 1;
+    margin: 0;
+}
+
+.searchInput >>> .el-input__inner {
+    border: 2px solid var(--primary-color);
+    border-radius: 25px;
+    height: 46px;
+    padding: 0 20px;
+    font-size: 15px;
+}
+
+.searchInput >>> .el-input__inner:hover,
+.searchInput >>> .el-input__inner:focus {
+    border-color: var(--primary-dark);
+}
+
+.searchBtn {
+    width: auto;
+    min-width: 60px;
+    margin: 0;
+    text-align: center;
+    border: none;
+    background: var(--primary-color);
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 25px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+}
+
+.searchBtn:hover {
+    background: var(--primary-dark);
 }
 
 .colRela {
