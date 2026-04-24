@@ -111,6 +111,30 @@
            <p class="copy">Copy©2019 dlq.CN Hou mian Do Shi Xia Bian De</p>
        </div>
 
+       <div class="toolBack section-animate">
+           <p><i class="el-icon-chat-dot-round section-icon"></i>QQ群：564029328</p>
+           <div class="info-section">
+               <a target="_blank" href="http://qm.qq.com/cgi-bin/qm/qr?k=_L5dAL0F86CYxC12Vsu0J8_wodMLOP8x">
+                   <img border="0" src="http://pub.idqqimg.com/wpa/images/group.png" alt="QQ群" title="QQ群">
+               </a>
+           </div>
+       </div>
+
+       <div class="toolBack section-animate">
+           <p><i class="el-icon-chat-dot-round section-icon"></i>微信公众号</p>
+           <div class="info-section">
+               <img src="./../../static/img/wechart.jpg" class="wechart-img" alt="公众号: 学前端呢" title="公众号: 学前端呢">
+               <p class="wechat-details">扫码关注不迷路</p>
+           </div>
+       </div>
+
+       <div class="toolBack section-animate ad-section">
+           <p><i class="el-icon-bell section-icon"></i>广告招租</p>
+           <div class="info-section">
+               <img src="./../../static/img/Advertisement.gif" class="ad-img" alt="邮箱联系:dailiqiang_6@163.com" title="邮箱联系:dailiqiang_6@163.com">
+           </div>
+       </div>
+
        <div class="footer-nav">
            <ul>
                <li :class="navItems[0].activeClass" @click="navigateTo(0)">
@@ -584,6 +608,41 @@ iframe {
     border: none;
     margin: 15px 0;
     color: var(--text-muted);
+}
+
+.info-section {
+    padding: 15px 0;
+    text-align: center;
+}
+
+.info-section a {
+    display: inline-block;
+}
+
+.wechart-img {
+    width: 60%;
+    max-width: 200px;
+    border-radius: 8px;
+}
+
+.wechat-details {
+    margin: 10px 0 0 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.ad-section {
+    padding: 0;
+    overflow: hidden;
+}
+
+.ad-section p {
+    margin: 0;
+}
+
+.ad-img {
+    width: 100%;
+    display: block;
 }
 
 .section-animate {
