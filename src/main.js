@@ -6,10 +6,14 @@ import router from './router'
 import axios from 'axios'
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
+import './styles/theme.css'
+import { initTheme } from './utils/theme'
 
 Vue.config.productionTip = false
 Vue.prototype.$http = axios;
 Vue.use(ElementUI)
+
+initTheme()
 // axios.interceptors.request.use(function(config) {
 //   iView.LoadingBar.start();
 //   // iView.Message.loading({
